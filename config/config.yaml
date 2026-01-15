@@ -24,28 +24,35 @@ app:
 # name: 显示名称（可自定义，修改后不影响运行）
 # ===============================================================
 platforms:
-  - id: "toutiao"
-    name: "今日头条"
-  - id: "baidu"
-    name: "百度热搜"
+  # 财经投资类（核心）
   - id: "wallstreetcn-hot"
     name: "华尔街见闻"
-  - id: "thepaper"
-    name: "澎湃新闻"
-  - id: "bilibili-hot-search"
-    name: "bilibili 热搜"
   - id: "cls-hot"
     name: "财联社热门"
-  - id: "ifeng"
-    name: "凤凰网"
-  - id: "tieba"
-    name: "贴吧"
+
+  # 综合热点（市场情绪）
+  - id: "baidu"
+    name: "百度热搜"
   - id: "weibo"
     name: "微博"
-  - id: "douyin"
-    name: "抖音"
   - id: "zhihu"
     name: "知乎"
+
+  # 科技商业类
+  - id: "toutiao"
+    name: "今日头条"
+  - id: "thepaper"
+    name: "澎湃新闻"
+
+  # 可选：娱乐科技
+  # - id: "bilibili-hot-search"
+  #   name: "bilibili 热搜"
+  # - id: "douyin"
+  #   name: "抖音"
+  # - id: "tieba"
+  #   name: "贴吧"
+  - id: "ifeng"
+    name: "凤凰网"
 
 
 # ===============================================================
@@ -80,27 +87,102 @@ rss:
   # - 正整数：覆盖全局设置，只推送此天数内的文章
   # - 0：禁用此频道的新鲜度过滤，推送所有文章
   feeds:
+    # ═══════════════════════════════════════════════════════════
+    # 国内财经投资类
+    # ═══════════════════════════════════════════════════════════
+
+    - id: "wallstreetcn-news"
+      name: "华尔街见闻 - 全球财经"
+      url: "https://wallstreetcn.com/news/global"
+      max_age_days: 1
+
+    - id: "cls-telegraph"
+      name: "财联社 - 电报"
+      url: "https://www.cls.cn/telegraph"
+      max_age_days: 1
+
+    - id: "eastmoney-news"
+      name: "东方财富 - 财经要闻"
+      url: "http://feed.eastmoney.com/rss/caijingyaowen.xml"
+      max_age_days: 1
+
+    - id: "sina-finance"
+      name: "新浪财经 - 要闻"
+      url: "https://finance.sina.com.cn/roll/index.d.html?cid=56588"
+      max_age_days: 1
+
+    # ═══════════════════════════════════════════════════════════
+    # 国际财经投资类
+    # ═══════════════════════════════════════════════════════════
+
+    - id: "yahoo-finance"
+      name: "雅虎财经"
+      url: "https://finance.yahoo.com/news/rssindex"
+      enabled: true
+      max_age_days: 1
+
+    - id: "bloomberg-markets"
+      name: "彭博市场"
+      url: "https://www.bloomberg.com/feed/podcast/markets.xml"
+      max_age_days: 1
+
+    - id: "reuters-business"
+      name: "路透社 - 商业"
+      url: "https://www.reutersagency.com/feed/?taxonomy=best-topics&post_type=best"
+      max_age_days: 1
+
+    - id: "ft-markets"
+      name: "金融时报 - 市场"
+      url: "https://www.ft.com/markets?format=rss"
+      max_age_days: 1
+
+    # ═══════════════════════════════════════════════════════════
+    # 科技商业类
+    # ═══════════════════════════════════════════════════════════
+
     - id: "hacker-news"
       name: "Hacker News"
       url: "https://hnrss.org/frontpage"
-      # max_age_days: 1               # 示例：只推送1天内的文章
+      max_age_days: 1
+
+    - id: "techcrunch"
+      name: "TechCrunch"
+      url: "https://techcrunch.com/feed/"
+      max_age_days: 1
+
+    - id: "36kr"
+      name: "36氪"
+      url: "https://36kr.com/feed"
+      max_age_days: 1
+
+    - id: "geekpark"
+      name: "极客公园"
+      url: "https://www.geekpark.net/rss"
+      max_age_days: 1
+
+    # ═══════════════════════════════════════════════════════════
+    # 投资分析博客
+    # ═══════════════════════════════════════════════════════════
+
+    - id: "seeking-alpha"
+      name: "Seeking Alpha - 市场分析"
+      url: "https://seekingalpha.com/feed.xml"
+      max_age_days: 2
+
+    - id: "zerohedge"
+      name: "Zero Hedge - 金融市场"
+      url: "https://www.zerohedge.com/fullrss2.xml"
+      max_age_days: 1
+
+    # ═══════════════════════════════════════════════════════════
+    # 可选：其他
+    # ═══════════════════════════════════════════════════════════
 
     - id: "ruanyifeng"
       name: "阮一峰的网络日志"
       url: "http://www.ruanyifeng.com/blog/atom.xml"
-      # max_age_days: 7               # 示例：推送7天内的文章（更新较慢的博客）
-    
-    - id: "yahoo-finance"
-      name: "雅虎财经"
-      url: "https://finance.yahoo.com/news/rssindex"
-      enabled: false                  # 禁用
-
-    # 自定义源示例
-    # - id: "custom-feed"
-    #   name: "自定义源"
-    #   url: "https://example.com/feed.xml"
-    #   enabled: false
-    #   max_age_days: 0               # 示例：禁用过滤，推送所有文章
+      enabled: false
+      max_age_days: 7
 
 
 # ===============================================================
@@ -164,7 +246,7 @@ notification:
   #       如果想要精准的定时推送，建议使用 Docker 部署在个人服务器上
   push_window:
     enabled: false                    # 是否启用推送时间窗口控制
-    start: "09:00"                    # 开始时间（北京时间）
+    start: "20:00"                    # 开始时间（北京时间）
     end: "22:00"                      # 结束时间（北京时间）
     once_per_day: true                # true=窗口内只推送一次，false=窗口内每次执行都推送
 
